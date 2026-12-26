@@ -28,19 +28,4 @@ document.addEventListener('DOMContentLoaded', () => {
       labelButton();
     }
   });
-
-  // Only the full biography has a reading progress line.
-  const bar = document.querySelector('#progress');
-  if (bar) {
-    const track = () => {
-      const range = root.scrollHeight - innerHeight;
-      const fraction = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
-      bar.style.transform = 'scaleX(' + fraction + ')';
-    };
-    track();
-    addEventListener('scroll', track, { passive: true });
-    addEventListener('resize', track);
-    document.querySelector('details').addEventListener('toggle', track);
-    addEventListener('pageshow', track);
-  }
 });

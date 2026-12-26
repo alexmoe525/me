@@ -9,13 +9,25 @@ The site uses plain HTML, CSS and a little JavaScript. Open `index.html` directl
 | Content | File |
 | --- | --- |
 | “In brief”, current projects and selected writing | [index.html](index.html) |
-| “The longer story” and chapter links | [about.html](about.html) |
+| “The longer story” and the space for new paragraphs | [about.html](about.html) |
 | Four interests | [fintech.html](fintech.html), [research.html](research.html), [aviation.html](aviation.html), [chess.html](chess.html) |
 | Memoir, articles and interviews | [writing.html](writing.html) |
 | Colours and typography | [style.css](style.css) |
-| Reading theme and progress line | [site.js](site.js) |
+| Light and dark mode | [site.js](site.js) |
 
 The Pine on mist palette is defined at the top of `style.css`. DM Sans is used for headings and navigation, and Lora for the body text. Both fonts are served from [fonts/](fonts/), along with their licences.
+
+## Edit the About page
+
+Open `about.html` in VS Code and press **⌘F** to find `WRITE HERE`. Type inside either empty paragraph, like this.
+
+```html
+<p>My first computer was ...</p>
+```
+
+Copy the line to add another paragraph. Empty paragraphs stay invisible. Keep private notes outside this public repository.
+
+To add a photo, replace `portrait.jpg` beside `about.html` with your own JPEG using the same lowercase filename. A square headshot around 500 × 500 pixels works well. The site crops it into a circle automatically. Preview with `open about.html` and refresh after saving changes.
 
 ## Edit on a Mac
 
@@ -39,23 +51,23 @@ A new paragraph looks like this.
 <p>I'm learning to write code again.</p>
 ```
 
-Keep chapter IDs and their links in sync. For example, a link to `about.html#flying` opens the section with `id="flying"`. The navigation and footer are repeated on each page.
+Keep IDs like `id="flying"` in place so links from other pages still work. The navigation and footer are repeated on each page.
 
 ## Publish changes
 
 To sign in for pushes, use [GitHub CLI](https://cli.github.com/) with `gh auth login --hostname github.com --git-protocol https --web` and then `gh auth setup-git --hostname github.com`. Do this once on your computer.
 
-In the repository folder, review your changes with `git status --short` and `git diff`. For example, to publish edits to both biographies, run the following commands.
+In the repository folder, review your changes with `git status --short` and `git diff`. For example, to publish your biography and portrait, run the following commands.
 
 ```sh
-git add index.html about.html
+git add about.html portrait.jpg
 git diff --cached
 ```
 
 Press **q** to exit the diff viewer. Once the staged text is ready to be public, commit it and push.
 
 ```sh
-git commit -m "Revise the short and long biographies"
+git commit -m "Update my biography and portrait"
 git push origin main
 ```
 
