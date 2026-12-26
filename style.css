@@ -207,3 +207,34 @@ article li::marker { color: var(--accent); }
   nav, footer, #theme, .bio-links, .end { display: none; }
   h1, h2 { break-after: avoid; }
 }
+
+/* Writing and newsletter */
+.writing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.5rem;
+  font: 400 1rem/1.5 var(--sans);
+}
+.archive + .writing-links, .essays:not([hidden]) + .writing-links { margin-top: 1.25rem; }
+.essays { padding: 0; list-style: none; }
+.essays li + li { margin-top: 1.6rem; }
+.essays time { display: block; margin-bottom: .18rem; }
+.essays p { margin: .25rem 0 0; }
+.archive a, .essays a { overflow-wrap: anywhere; }
+#subscribe { padding-top: 2rem; border-top: 1px solid var(--rule); }
+#subscribe iframe {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  margin: 1.5rem auto 0;
+  border: 1px solid var(--rule);
+  border-radius: .45rem;
+  color-scheme: light;
+  background: #fff;
+}
+@media (max-width: 28rem) {
+  #subscribe iframe { height: 24rem; }
+}
+@media print {
+  .writing-links, #subscribe { display: none; }
+}

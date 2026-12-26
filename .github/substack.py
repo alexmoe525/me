@@ -16,6 +16,10 @@ class PlainText(HTMLParser):
         super().__init__()
         self.parts = []
 
+    def handle_starttag(self, tag, attrs):
+        if tag in ("p", "br", "li", "div", "blockquote", "h1", "h2", "h3"):
+            self.parts.append(" ")
+
     def handle_data(self, text):
         self.parts.append(text)
 
@@ -24,7 +28,7 @@ def plain(html):
     parser = PlainText()
     parser.feed(html or "")
     parser.close()
-    return " ".join(" ".join(parser.parts).split())
+    return " ".join("".join(parser.parts).split())
 
 
 def extract(feed):

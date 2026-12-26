@@ -17,6 +17,18 @@ The site uses plain HTML, CSS and a little JavaScript. Open `index.html` directl
 
 The Pine on mist palette is defined at the top of `style.css`. DM Sans is used for headings and navigation, and Lora for the body text. Both fonts are served from [fonts/](fonts/), along with their licences.
 
+## Update the menu
+
+On the live site, edit just the links inside `<nav aria-label="Main">` in [index.html](index.html) and push. [site.js](site.js) reads that menu on the other pages and highlights the current page. If JavaScript is disabled, the homepage cannot be reached, or you open a file directly on your Mac, the browser uses the menu written into each file. You can update those copies too if the menu changes.
+
+## Publish an essay
+
+Publish on [Aung’s Substack](https://akmoe.substack.com/). You do not need to edit the site or push a commit. The homepage shows the five newest post titles and dates once posts appear. [Writing](writing.html) shows recent summaries and links to the full archive. The email form belongs to Substack. This repository stores no subscriber information.
+
+[Refresh Substack](https://github.com/alexmoe525/me/actions/workflows/substack.yml) checks the public feed hourly at 23 minutes past the hour. The RSS2JSON reader, GitHub scheduling and browser caches can add a delay. To request a check, open that workflow and choose **Run workflow** on `main`. GitHub may pause scheduled jobs in a public repository after 60 days without activity. Choose **Enable workflow** there if that happens.
+
+The workflow writes a short [list of posts](https://github.com/alexmoe525/me/blob/substack-feed/posts.json) to a separate branch, `substack-feed`, only when it changes. Keep editing on `main`. [writing.js](writing.js) uses that list on both pages. A failed refresh leaves the previous data in place. With no posts or no connection, visitors still have the selected writing and direct links in the HTML.
+
 ## Add bullets
 
 Open `index.html` for “In brief” or `about.html` for “The longer story”. Search for `BULLETS` and type between `<li>` and `</li>`. Each page has its own list. You can copy a line for another bullet or leave it empty to hide it.
@@ -49,7 +61,7 @@ open -a "Visual Studio Code" .
 open index.html
 ```
 
-For later sessions, go to `cd ~/Documents/me` in Terminal and run `git pull --ff-only` before starting fresh edits.
+For later sessions, open the existing `me` folder in VS Code. In **Terminal → New Terminal**, run `git pull --ff-only` before starting fresh edits.
 
 Find the sentence in the editor with **⌘F**. Change the words between `<p>` and `</p>`, leaving any link tags in place. Save with **⌘S**. Switch to the local browser tab and refresh with **⌘R**. The local address starts with `file://`.
 
@@ -59,7 +71,7 @@ A new paragraph looks like this.
 <p>I'm learning to write code again.</p>
 ```
 
-Keep IDs like `id="flying"` in place so links from other pages still work. The navigation and footer are repeated on each page.
+Keep IDs like `id="flying"` in place so links from other pages still work. Each page includes local navigation and a footer so the links work even offline.
 
 ## Publish changes
 

@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/substack.yml'
       - '.github/substack.py'
+      - '.github/test_substack.py'
 
 permissions:
   contents: write
@@ -21,6 +22,8 @@ jobs:
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v6
+      - name: Test feed handling
+        run: python3 -B .github/test_substack.py
       - name: Read public essay titles, links and summaries
         run: python3 .github/substack.py > "$RUNNER_TEMP/posts.json"
       - name: Save changes separately from site edits
