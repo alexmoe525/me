@@ -1,63 +1,57 @@
-"""Make a small, public list of essays from Aung's Substack RSS feed."""
-from datetime import timezone
-from email.utils import parsedate_to_datetime
+"""Turn the public Substack feed into a short list, without republishing posts."""
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 import json
 import re
 from textwrap import shorten
-from subprocess import check_output
-from xml.etree import ElementTree
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 FEED = "https://akmoe.substack.com/feed"
+READER = "https://api.rss2json.com/v1/api.json?" + urlencode({"rss_url": FEED})
 
 
-class TextOnly(HTMLParser):
+class PlainText(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.words = []
+        self.parts = []
 
     def handle_data(self, text):
-        self.words.append(text)
+        self.parts.append(text)
 
 
-def summary(description):
-    parser = TextOnly()
-    parser.feed(description)
+def plain(html):
+    parser = PlainText()
+    parser.feed(html or "")
     parser.close()
-    return shorten(" ".join(parser.words), width=210, placeholder="…")
+    return " ".join(" ".join(parser.parts).split())
 
 
-def extract(xml):
-    channel = ElementTree.fromstring(xml).find("channel")
-    if channel is None:
-        raise ValueError("Expected a Substack RSS channel")
+def extract(feed):
+    if feed.get("status") != "ok" or not isinstance(feed.get("items"), list):
+        raise ValueError("RSS reader did not return a feed. Keeping the previous list.")
     posts = {}
-    for item in channel.findall("item"):
-        title = (item.findtext("title") or "").strip()
-        link = (item.findtext("link") or "").strip().split("?")[0].split("#")[0]
-        if not title or not re.fullmatch(r"https://akmoe\.substack\.com/p/[\w-]+/?", link):
+    for item in feed["items"]:
+        title = plain(item.get("title"))
+        link = (item.get("link") or "").strip().split("?")[0].split("#")[0].rstrip("/")
+        if not title or not re.fullmatch(r"https://akmoe\.substack\.com/p/[\w-]+", link):
             continue
         try:
-            date = parsedate_to_datetime(item.findtext("pubDate") or "")
-        except (TypeError, ValueError, OverflowError):
+            date = datetime.fromisoformat(item.get("pubDate") or "")
+        except (TypeError, ValueError):
             continue
         if not date.tzinfo:
             date = date.replace(tzinfo=timezone.utc)
-        description = summary(item.findtext("description") or "")
+        description = shorten(plain(item.get("description")), width=210, placeholder="…")
         posts[link] = dict(title=title, url=link,
                            date=date.astimezone(timezone.utc).isoformat(),
                            summary=description if description != title else "")
-    if not posts and channel.find("item") is not None:
+    if not posts and feed["items"]:
         raise ValueError("Unrecognised post format. Keeping the previous list.")
-    return sorted(posts.values(), key=lambda post: post["date"], reverse=True)[:20]
+    return sorted(posts.values(), key=lambda post: post["date"], reverse=True)
 
 
 if __name__ == "__main__":
-    xml = check_output([
-        "curl", "--fail", "--silent", "--show-error", "--max-time", "30",
-        "--max-filesize", "8388608", "--proto", "=https", "--location",
-        "--header", "Accept: application/rss+xml, application/xml, text/xml",
-        FEED,
-    ])
-    posts = extract(xml)
+    with urlopen(READER, timeout=30) as response:
+        posts = extract(json.loads(response.read(8 * 1024 * 1024)))
     print(json.dumps(posts, ensure_ascii=False, indent=2))
