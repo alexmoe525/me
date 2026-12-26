@@ -1,0 +1,45 @@
+name: Refresh Substack
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/substack.yml'
+      - '.github/substack.py'
+
+permissions:
+  contents: write
+
+concurrency: substack-refresh
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read public essay titles, links and summaries
+        run: python3 .github/substack.py > "$RUNNER_TEMP/posts.json"
+      - name: Save changes separately from site edits
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin substack-feed >/dev/null; then
+            git fetch --depth=1 origin refs/heads/substack-feed
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan substack-feed
+          fi
+          cp "$RUNNER_TEMP/posts.json" posts.json
+          git add posts.json
+          if git diff --cached --quiet; then
+            echo 'Nothing new on Substack.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh latest writing'
+          git push origin HEAD:refs/heads/substack-feed
