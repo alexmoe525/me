@@ -13,9 +13,17 @@ The site uses plain HTML, CSS and a little JavaScript. Open `index.html` directl
 | Four interests | [fintech.html](fintech.html), [research.html](research.html), [aviation.html](aviation.html), [chess.html](chess.html) |
 | Memoir, articles and interviews | [writing.html](writing.html) |
 | Colours and typography | [style.css](style.css) |
-| Light and dark mode | [site.js](site.js) |
+| Instagram address and reading theme | [site.js](site.js) |
 
 The Pine on mist palette is defined at the top of `style.css`. DM Sans is used for headings and navigation, and Lora for the body text. Both fonts are served from [fonts/](fonts/), along with their licences.
+
+## Add bullets
+
+Open `index.html` for “In brief” or `about.html` for “The longer story”. Search for `BULLETS` and type between `<li>` and `</li>`. Each page has its own list. You can copy a line for another bullet or leave it empty to hide it.
+
+## Add Instagram
+
+Open `site.js` and put the full profile address, including `https://`, between the quotes in `const instagramUrl = "";`. Until then, Instagram appears as plain text in each footer. Save and push `site.js` to update every page.
 
 ## Edit the About page
 

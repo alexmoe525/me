@@ -76,7 +76,7 @@ h2 { font-size: clamp(1.4rem, 3.2vw, 1.63rem); letter-spacing: -.02em; }
 p, li { text-wrap: pretty; }
 p + p { margin-top: .9em; }
 nav a, footer a { text-decoration: none; }
-nav a:hover, footer a:hover { text-decoration: underline; }
+nav a:hover, footer a[href]:hover { text-decoration: underline; }
 .skip { position: absolute; top: -8rem; background:var(--paper); padding: .5rem; }
 .skip:focus { top: .5rem; }
 
@@ -84,7 +84,7 @@ nav a:hover, footer a:hover { text-decoration: underline; }
 header { padding-top: clamp(2rem, 4.6vw, 3.6rem); }
 .mast { display: flex; gap: .6rem; align-items: center; justify-content: space-between; }
 .wordmark {
-  font: 700 clamp(1.75rem, 7.3vw, 2.5rem)/1.2 var(--sans);
+  font: 700 clamp(1.375rem, 5.6vw, 1.875rem)/1.2 var(--sans);
   letter-spacing: -.035em;
   color: var(--ink);
   display: inline-flex;
@@ -138,6 +138,7 @@ footer {
   font: .98rem/1.4 var(--sans);
 }
 footer span { flex: 1; color: var(--muted); }
+footer a:not([href]) { color: var(--muted); }
 
 /* The longer pages */
 article > h1 { margin-bottom: .65em; }
@@ -147,6 +148,13 @@ article ul { padding-left: 1.2em; }
 article li + li { margin-top: .6em; }
 article li::marker { color: var(--accent); }
 .end { margin-top: 2.8rem; }
+
+/* Blank lines in the bullet templates leave no marks or extra space. */
+.points { padding-inline-start: 1.25em; margin-block-start: .85em; }
+.points li { margin: 0; padding-inline-start: .12em; }
+.points li::marker { color: var(--link); }
+.points li:not(:empty) ~ li { margin-top: .38em; }
+.points li:empty, .points:not(:has(> li:not(:empty))) { display: none; }
 
 /* The portrait can be replaced without changing any HTML. */
 .bio .portrait {
@@ -191,7 +199,6 @@ article li::marker { color: var(--accent); }
   article section { margin-top: 2.25rem; }
 }
 @media (max-width: 22rem) {
-  .wordmark { font-size: 1.56rem; }
   nav { font-size: .93rem; }
 }
 @media print {
