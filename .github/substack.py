@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 import json
 import re
 from textwrap import shorten
-from urllib.request import Request, urlopen
+from subprocess import check_output
 from xml.etree import ElementTree
 
 FEED = "https://akmoe.substack.com/feed"
@@ -53,8 +53,11 @@ def extract(xml):
 
 
 if __name__ == "__main__":
-    request = Request(FEED, headers={"User-Agent": "AungKyawMoeWebsite/1.0 (+https://alexmoe525.github.io/me/)",
-                                     "Accept": "application/rss+xml, application/xml, text/xml"})
-    with urlopen(request, timeout=25) as response:
-        posts = extract(response.read(8 * 1024 * 1024))
+    xml = check_output([
+        "curl", "--fail", "--silent", "--show-error", "--max-time", "30",
+        "--max-filesize", "8388608", "--proto", "=https", "--location",
+        "--header", "Accept: application/rss+xml, application/xml, text/xml",
+        FEED,
+    ])
+    posts = extract(xml)
     print(json.dumps(posts, ensure_ascii=False, indent=2))
