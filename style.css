@@ -74,7 +74,7 @@ h1, h2, h3 { font-family: var(--sans); font-weight: 700; text-wrap: balance; lin
 h1 { font-size: clamp(1.9rem, 5.3vw, 2.55rem); letter-spacing: -.035em; }
 h2 { font-size: clamp(1.4rem, 3.2vw, 1.63rem); letter-spacing: -.02em; }
 p, li { text-wrap: pretty; }
-p + p { margin-top: .9em; }
+p + p, .home .points + p { margin-top: .9em; }
 nav a, footer a { text-decoration: none; }
 nav a:hover, footer a[href]:hover { text-decoration: underline; }
 .skip { position: absolute; top: -8rem; background:var(--paper); padding: .5rem; }
