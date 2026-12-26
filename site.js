@@ -14,16 +14,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const button = document.querySelector('#theme');
 
+  function nextTheme() {
+    return root.dataset.theme === 'light' ? 'dark' : 'light';
+  }
+
   function labelButton() {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    button.title = 'Switch to ' + next + ' mode';
-    button.setAttribute('aria-label', button.title);
+    const next = nextTheme();
+    button.textContent = next === 'dark' ? 'Dark mode' : 'Light mode';
+    button.setAttribute('aria-label', 'Switch to ' + next + ' mode');
   }
 
   labelButton();
   button.hidden = false;
   button.addEventListener('click', () => {
-    choice = root.dataset.theme === 'light' ? 'dark' : 'light';
+    choice = nextTheme();
     root.dataset.theme = choice;
     try { localStorage.setItem('akm-reading-theme', choice); } catch {}
     labelButton();
