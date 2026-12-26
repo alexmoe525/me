@@ -1,6 +1,6 @@
 # Aung Kyaw Moe
 
-[Visit the website](https://alexmoe525.github.io/me/) · [Read the ten-minute biography](https://alexmoe525.github.io/me/about.html)
+[Visit the website](https://alexmoe525.github.io/me/) · [Read the longer story](https://alexmoe525.github.io/me/about.html)
 
 The site uses plain HTML, CSS and a little JavaScript. Open `index.html` directly in a browser to preview it. There is no build step.
 
@@ -8,12 +8,14 @@ The site uses plain HTML, CSS and a little JavaScript. Open `index.html` directl
 
 | Content | File |
 | --- | --- |
-| Ten-second introduction, current projects and selected writing | [index.html](index.html) |
-| Ten-minute biography and chapter links | [about.html](about.html) |
+| “In brief”, current projects and selected writing | [index.html](index.html) |
+| “The longer story” and chapter links | [about.html](about.html) |
 | Four interests | [fintech.html](fintech.html), [research.html](research.html), [aviation.html](aviation.html), [chess.html](chess.html) |
 | Memoir, articles and interviews | [writing.html](writing.html) |
 | Colours and typography | [style.css](style.css) |
 | Reading theme and progress line | [site.js](site.js) |
+
+The Pine on mist palette is defined at the top of `style.css`. DM Sans is used for headings and navigation, and Lora for the body text. Both fonts are served from [fonts/](fonts/), along with their licences.
 
 ## Edit on a Mac
 

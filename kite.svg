@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 54" fill="none">
-  <path d="M31 32C25 40 8 34 9 43S27 52 32 46" stroke="#17314A" stroke-width="1.35" stroke-linecap="round"/>
+  <style>@media (prefers-color-scheme: dark) { .string { stroke: #afc8bd; } }</style>
+  <path class="string" d="M31 32C25 40 8 34 9 43S27 52 32 46" stroke="#45796b" stroke-width="1.35" stroke-linecap="round"/>
   <path d="M13 2 41 9 31 33 1 21Z" fill="#da3824"/>
   <path d="m13 2 8 13 20-6Z" fill="#f3693a"/>
   <path d="M1 21 21 15 31 33Z" fill="#b72621"/>

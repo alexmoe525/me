@@ -1,24 +1,54 @@
-/* Edit the palette here. The default theme follows the reader's device. */
+/* Pine on mist. A reader can override their device theme with the moon or sun. */
 :root {
   color-scheme: light;
-  --paper: #fdf8ef;
-  --ink: #242222;
-  --link: #173c82;
-  --muted: #655f56;
-  --rule: #dcd4c6;
-  --accent: #a63426;
-  --book: Georgia, "Times New Roman", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --paper: #f0f7f4;
+  --ink: #112d29;
+  --link: #036656;
+  --muted: #4c655b;
+  --rule: #cbddd5;
+  --accent: #00493e;
+  --selection: #b9e5d6;
+  --book: "Lora", Georgia, serif;
+  --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #171c24;
-  --ink: #eee9dd;
-  --link: #abc9ff;
-  --muted: #b0b5bf;
-  --rule: #3c4451;
-  --accent: #ff9a85;
+  --paper: #102320;
+  --ink: #e4f2eb;
+  --link: #88dbc3;
+  --muted: #afc8bd;
+  --rule: #35534b;
+  --accent: #bbf5e1;
+  --selection: #28584c;
 }
+
+/* Local web fonts work without a third-party font service. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("fonts/lora-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("fonts/lora-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1.6rem; }
 body {
@@ -27,10 +57,10 @@ body {
   padding: 0 1.6rem;
   background: var(--paper);
   color: var(--ink);
-  font: clamp(1.18rem, 1rem + .4vw, 1.35rem)/1.58 var(--book);
+  font: clamp(1.0625rem, 1rem + .27vw, 1.2rem)/1.68 var(--book);
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: #f1c4ac; color: #211b18; }
+::selection { background: var(--selection); color: var(--ink); }
 a {
   color: var(--link);
   text-decoration-thickness: 1px;
@@ -40,9 +70,9 @@ a {
 a:hover, button:hover { color: var(--accent); text-decoration-color: currentColor; }
 :focus-visible { outline: .14rem solid var(--accent); outline-offset: .26rem; }
 h1, h2, h3, p, ul, ol { margin: 0; }
-h1, h2, h3 { font-weight: bold; text-wrap: balance; line-height: 1.18; }
-h1 { font-size: clamp(2.15rem, 5.3vw, 3rem); letter-spacing: -.037em; }
-h2 { font-size: clamp(1.65rem, 3.2vw, 2rem); letter-spacing: -.02em; }
+h1, h2, h3 { font-family: var(--sans); font-weight: 700; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 5.3vw, 2.55rem); letter-spacing: -.035em; }
+h2 { font-size: clamp(1.4rem, 3.2vw, 1.63rem); letter-spacing: -.02em; }
 p, li { text-wrap: pretty; }
 p + p { margin-top: .9em; }
 nav a, footer a { text-decoration: none; }
@@ -54,17 +84,15 @@ nav a:hover, footer a:hover { text-decoration: underline; }
 header { padding-top: clamp(2rem, 4.6vw, 3.6rem); }
 .mast { display: flex; gap: .6rem; align-items: center; justify-content: space-between; }
 .wordmark {
-  font-size: clamp(1.9rem, 6.9vw, 2.95rem);
-  line-height: 1.17;
-  font-weight: bold;
-  font-variant: small-caps;
-  letter-spacing: .012em;
+  font: 700 clamp(1.75rem, 7.3vw, 2.5rem)/1.2 var(--sans);
+  letter-spacing: -.035em;
+  color: var(--ink);
   display: inline-flex;
   align-items: center;
   gap: .32em;
   text-decoration: none;
 }
-.wordmark img { width: .68em; height: auto; transform: rotate(4deg) translateY(.04em); }
+.wordmark img { width: .74em; height: auto; transform: rotate(4deg); }
 #theme {
   background: transparent;
   border: none;
@@ -84,7 +112,7 @@ nav {
   flex-wrap: wrap;
   align-items: center;
   gap: .25rem clamp(1rem, 3.1vw, 2rem);
-  font: 500 1.01rem/1.8 var(--sans);
+  font: 400 1.01rem/1.8 var(--sans);
   padding-block: 1rem 1.25rem;
   border-bottom: 1px solid var(--rule);
 }
@@ -92,11 +120,7 @@ nav a[aria-current] { color: var(--ink); text-decoration: underline; text-underl
 main { margin: clamp(2.4rem, 5.8vw, 3.4rem) auto 4.5rem; }
 section + section { margin-top: clamp(2.4rem, 5.2vw, 3.35rem); }
 section > h2, .home h1 { margin-bottom: .7em; }
-.home h1, .home h2 {
-  font-size: clamp(1.64rem, 4vw, 1.95rem);
-  font-variant: small-caps;
-  letter-spacing: .022em;
-}
+.home h1, .home h2 { font-size: clamp(1.4rem, 4vw, 1.63rem); letter-spacing: -.02em; }
 .home section > h2 a { text-underline-offset: .14em; }
 .hint { font: .91rem/1.45 var(--sans); color: var(--muted); }
 .heading-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.2rem; margin-bottom: 1.2rem; }
@@ -125,7 +149,7 @@ article li::marker { color: var(--accent); }
 .byline { margin: 0 0 2.25rem; }
 .byline a { color: inherit; }
 details { border-block: 1px solid var(--rule); margin: 1.65rem 0 2.3rem; padding: .88rem 0; }
-summary { cursor: pointer; font: 500 1rem/1.65 var(--sans); color: var(--link); }
+summary { cursor: pointer; font: 400 1rem/1.65 var(--sans); color: var(--link); }
 summary:hover { color: var(--accent); }
 details ul { list-style: none; padding: .8rem 0 .4rem; columns: 2; column-gap: 1.6rem; font-size: 1.12rem; }
 details li { break-inside: avoid; }
@@ -133,7 +157,7 @@ details li + li { margin-top: .26em; }
 .end { margin-top: 2.8rem; }
 #progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 @media (max-width: 34rem) {
-  body { padding-inline: 1.28rem; line-height: 1.5; }
+  body { padding-inline: 1.28rem; line-height: 1.6; }
   nav { display: grid; grid-template-columns: repeat(3,1fr); gap: .3rem 1rem; padding-block: 1rem; }
   nav a { line-height: 2; }
   .archive li { grid-template-columns: 1fr; gap: .13rem; padding-block: .6rem; }

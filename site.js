@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Only the ten-minute story has a reading progress line.
+  // Only the full biography has a reading progress line.
   const bar = document.querySelector('#progress');
   if (bar) {
     const track = () => {
