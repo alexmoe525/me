@@ -178,10 +178,12 @@ article li::marker { color: var(--accent); }
   margin-top: 2rem;
   font: 400 1rem/1.5 var(--sans);
 }
-@media (max-width: 34rem) {
-  body { padding-inline: 1.28rem; line-height: 1.6; }
+@media (max-width: 38rem) {
   nav { display: grid; grid-template-columns: repeat(3,1fr); gap: .3rem 1rem; padding-block: 1rem; }
   nav a { line-height: 2; }
+}
+@media (max-width: 34rem) {
+  body { padding-inline: 1.28rem; line-height: 1.6; }
   .archive li { grid-template-columns: 1fr; gap: .13rem; padding-block: .6rem; }
   footer span { flex-basis: 100%; }
   .bio { --photo-size: clamp(4rem, 19vw, 5rem); }
@@ -200,8 +202,8 @@ article li::marker { color: var(--accent); }
   .heading-row { gap: .3rem .9rem; }
   article section { margin-top: 2.25rem; }
 }
-@media (max-width: 22rem) {
-  nav { font-size: .93rem; }
+@media (max-width: 23rem) {
+  nav { font-size: .93rem; column-gap: .5rem; }
 }
 @media print {
   :root, :root[data-theme="dark"] { --paper: white; --ink: black; --link: black; --muted: #424242; }
