@@ -8,9 +8,10 @@ The site uses plain HTML, CSS and a little JavaScript. Open `index.html` directl
 
 | Content | File |
 | --- | --- |
-| “In brief”, current projects and selected writing | [index.html](index.html) |
+| Introduction, current updates and selected writing | [index.html](index.html) |
 | “The longer story” and the space for new paragraphs | [about.html](about.html) |
-| Four interests | [fintech.html](fintech.html), [research.html](research.html), [aviation.html](aviation.html), [chess.html](chess.html) |
+| Project list | [projects.html](projects.html) |
+| Project and interest pages | [fintech.html](fintech.html), [research.html](research.html), [aviation.html](aviation.html), [chess.html](chess.html) |
 | Memoir, articles and interviews | [writing.html](writing.html) |
 | Colours and typography | [style.css](style.css) |
 | Instagram address and reading theme | [site.js](site.js) |
@@ -20,6 +21,12 @@ The Pine on mist palette is defined at the top of `style.css`. DM Sans is used f
 ## Update the menu
 
 On the live site, edit just the links inside `<nav aria-label="Main">` in [index.html](index.html) and push. [site.js](site.js) reads that menu on the other pages and highlights the current page. If JavaScript is disabled, the homepage cannot be reached, or you open a file directly on your Mac, the browser uses the menu written into each file. You can update those copies too if the menu changes.
+
+## Update Projects
+
+Open [projects.html](projects.html) and copy one whole `<section>` block, including its closing `</section>`. Give the copy a unique `id`, then edit the small label, title, link and paragraph. For a link to part of a page, use the section ID after a hash, such as `aviation.html#defying-gravity`.
+
+The main menu highlights Projects on the chess, research and entrepreneurship pages. Their original URLs still work.
 
 ## Publish an essay
 

@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // The menu in index.html is the master copy. Embedded links still work offline.
 async function syncMenu() {
   const nav = document.querySelector('nav[aria-label="Main"]');
-  const current = nav.querySelector('[aria-current="page"]');
+  const current = nav.querySelector('[aria-current]');
   if (!current || location.protocol === 'file:') return;
 
   const response = await fetch('index.html');
@@ -59,7 +59,7 @@ async function syncMenu() {
     const a = document.createElement('a');
     a.setAttribute('href', href);
     a.textContent = link.textContent;
-    if (a.href === current.href) a.setAttribute('aria-current', 'page');
+    if (a.href === current.href) a.setAttribute('aria-current', current.getAttribute('aria-current'));
     return a;
   });
   if (existing.length !== updated.length || updated.some((a, i) => a !== existing[i])) {
